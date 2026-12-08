@@ -13,21 +13,3 @@ jobs:
     uses: PlainsightAI/gh-actions-public/.github/workflows/security-scan.yaml@main
     with:
       filter_name: openfilter
-      # Override the shared workflow's default (3.10-3.13) so Grype scans the
-      # 3.14 dependency tree too — openfilter's requires-python is >=3.10,<3.15.
-      python_versions: '["3.10", "3.11", "3.12", "3.13", "3.14"]'
-      # TEMPORARY: the only Critical findings are two ffmpeg CVEs, and ffmpeg is
-      # never a direct dependency — it arrives bundled inside wheels we pin:
-      # 8.1.1 via `av~=17.1.0` (Python 3.10), 8.1.3 via `av~=18.1.1` (3.11+) and
-      # 9.0.2 via `opencv-python-headless~=5.1.0.95` (every version). Both CVEs
-      # are fixed in ffmpeg 9.1, which no published wheel ships yet — 5.1.0.95 is
-      # the newest opencv-python-headless on PyPI — so no bump clears them and
-      # `--fail-on critical` would hold this run red indefinitely. A permanently
-      # red scan is worse than no scan: it teaches everyone to stop reading it,
-      # and the gate stops protecting the findings that are actionable.
-      #
-      # This is not "fixed", it is deferred. Re-check whenever these pins move:
-      # if the bundled ffmpeg has reached 9.1, drop the entry; delete the input
-      # once both are gone. Grype prints the installed version it matched, so
-      # the scan output itself says when that has happened.
-      ignore_cves: 'CVE-2026-135736,CVE-2026-135743'
