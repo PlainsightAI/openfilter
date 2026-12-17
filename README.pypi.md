@@ -180,6 +180,10 @@ above is walked through in the [Overview](https://github.com/PlainsightAI/openfi
 
 ## Documentation
 
+The full documentation lives at **[docs.plainsight.ai](https://docs.plainsight.ai/docs/intro/)**: start with the [quickstart](https://docs.plainsight.ai/docs/openfilter/your-first-filter/), or browse the [filter catalog](https://docs.plainsight.ai/docs/filters/) for ready-made filters.
+
+In this repository:
+
 - [Overview](https://github.com/PlainsightAI/openfilter/blob/main/docs/overview.md) — concepts, pipeline topologies, and a tour of the examples
 - [Your First Filter](https://github.com/PlainsightAI/openfilter/blob/main/docs/your-first-filter.md) — build your own filter
 - [Declarative configuration](https://github.com/PlainsightAI/openfilter/blob/main/docs/declarative-config.md) — configure pipelines declaratively
